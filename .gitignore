@@ -8,3 +8,6 @@ properdocs.yml
 
 .idea
 *.iml
+# meal_planner runtime artifacts
+__pycache__/
+meal_planner.log

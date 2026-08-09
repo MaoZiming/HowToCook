@@ -1,194 +1,398 @@
 {
-  "大鸡腿": {
-    "ts": 1779066964.8697176,
+  "莲藕": {
+    "ts": 1786302589.2751465,
     "data": {
-      "url": "https://www.sayweee.com/zh/product/Frozen-Chicken-Drumsticks/106757",
-      "name": "大鸡腿 冷冻 2 磅",
-      "price": "$4.99"
+      "url": "https://www.weee.com/zh/product/Fresh-Lotus-Root/61600",
+      "name": "莲藕 2.4-2.7 磅",
+      "price": "$7.99"
     }
   },
-  "干香菇": {
-    "ts": 1779066966.0715327,
+  "莴笋": {
+    "ts": 1784908805.509183,
     "data": {
-      "url": "https://www.sayweee.com/zh/product/Xixia-dried-shiitake-mushrooms/2981576",
-      "name": "西峡香菇干货干香菇冬菇 250 克",
-      "price": "$35.71"
+      "url": "https://www.sayweee.com/zh/product/A-Choy-Sum/95272",
+      "name": "莴笋 2.3-2.6 磅",
+      "price": "$6.49"
     }
   },
-  "青椒": {
-    "ts": 1779066966.82106,
+  "萝卜": {
+    "ts": 1784908806.2295187,
     "data": {
-      "url": "https://www.sayweee.com/zh/product/Green-Bell-Pepper/57298",
-      "name": "青椒 1 磅",
-      "price": "$2.99"
+      "url": "https://www.sayweee.com/zh/product/Sweet-Chinese-White-Radish/73907",
+      "name": "中国白萝卜 1.7-2.3 磅",
+      "price": "$2.49"
     }
   },
-  "荷兰豆": {
-    "ts": 1779066967.5229006,
+  "五花肉条": {
+    "ts": 1786296245.201143,
     "data": {
-      "url": "https://www.sayweee.com/zh/product/Snow-Peas/68300",
-      "name": "荷兰豆 0.95-1.05 磅",
-      "price": "$4.99"
+      "url": "https://www.weee.com/zh/product/Stir-fried-Pork-Belly-w-Kimchi-Glass-Noodle-300g/2998219",
+      "name": "辣白菜炒五花肉配粉条 300g 1 份",
+      "price": "$10.99"
     }
   },
-  "腊肠": {
-    "ts": 1779066968.240786,
+  "生菜": {
+    "ts": 1786296245.9192054,
     "data": {
-      "url": "https://www.sayweee.com/zh/product/Harbor-Sausage-Vietnamese-Pork-Lap-Xuong--16-oz/8641",
-      "name": "海港腊肠 中国香肠 16 盎司",
-      "price": "$8.49"
+      "url": "https://www.weee.com/zh/product/Green-Leaf-Lettuce-Bunch/13240",
+      "name": "长生菜 1 个",
+      "price": "$1.49"
     }
   },
-  "土豆": {
-    "ts": 1779066969.018386,
+  "姜蒜": {
+    "ts": 1786296246.48282,
     "data": {
-      "url": "https://www.sayweee.com/zh/product/Golden-Potato/40336",
-      "name": "黄金土豆 2.85-3.15 磅",
-      "price": "$3.99"
+      "url": "https://www.weee.com/zh/product/Hein-Scallions-Ginger-Garlic-Powder/14897",
+      "name": "禾茵 葱姜蒜粉 32 克",
+      "price": "$3.79"
     }
   },
-  "纯瘦肉": {
-    "ts": 1779066969.675664,
+  "新鲜菜心": {
+    "ts": 1786296247.0329432,
     "data": null
   },
-  "蒜苗": {
-    "ts": 1779066970.2548535,
+  "茭白": {
+    "ts": 1786296248.4505026,
     "data": {
-      "url": "https://www.sayweee.com/zh/product/Chinese-Leek/64586",
+      "url": "https://www.weee.com/zh/product/Duoduo-Bamboo-Shoots-Frozen/34364",
+      "name": "嘟妒 冷冻茭白笋 1 磅",
+      "price": "$5.49"
+    }
+  },
+  "瘦肉": {
+    "ts": 1786296248.9773173,
+    "data": null
+  },
+  "包菜": {
+    "ts": 1786296249.698187,
+    "data": null
+  },
+  "五花肉": {
+    "ts": 1786296250.2199652,
+    "data": {
+      "url": "https://www.weee.com/zh/product/Pork-Belly-Skin-On-Boneless-Frozen/53730",
+      "name": "猪五花肉 无骨带皮,  冷冻 3 磅",
+      "price": "$14.88"
+    }
+  },
+  "蒜头": {
+    "ts": 1786296250.8294423,
+    "data": {
+      "url": "https://www.weee.com/zh/product/Sleeved-Garlic-Pack/58658",
+      "name": "大蒜头 5 个",
+      "price": "$1.99"
+    }
+  },
+  "蒜苗": {
+    "ts": 1786296251.4223113,
+    "data": {
+      "url": "https://www.weee.com/zh/product/Chinese-Leek/64586",
       "name": "蒜苗 0.95-1.05 磅",
       "price": "$4.39"
     }
   },
-  "毛豆": {
-    "ts": 1779066970.8642306,
+  "茄子": {
+    "ts": 1786296252.1114013,
     "data": {
-      "url": "https://www.sayweee.com/zh/product/Wei-Chuan-Soybean-Kernels--Frozen/4023",
-      "name": "味全 毛豆仁 冷冻 1 磅",
-      "price": "$3.79"
+      "url": "https://www.weee.com/zh/product/Chinese-Eggplant/41089",
+      "name": "茄子 2-2.3 磅",
+      "price": "$3.99"
     }
   },
-  "话梅": {
-    "ts": 1779066971.5639682,
-    "data": {
-      "url": "https://www.sayweee.com/zh/product/TenWow-Salted-Dried-Plum/30145",
-      "name": "天喔 韩话梅 无核 160 克",
-      "price": "$4.79"
-    }
+  "肉末": {
+    "ts": 1786296252.6833868,
+    "data": null
   },
-  "黔式腊肠": {
-    "ts": 1779066972.1085684,
+  "水淀粉": {
+    "ts": 1786296253.234775,
     "data": {
-      "url": "https://www.sayweee.com/zh/product/Harbor-Sausage-Vietnamese-Pork-Lap-Xuong--16-oz/8641",
-      "name": "海港腊肠 中国香肠 16 盎司",
-      "price": "$8.49"
-    }
-  },
-  "娃娃菜": {
-    "ts": 1779066972.6186137,
-    "data": {
-      "url": "https://www.sayweee.com/zh/product/Sweet-Bok-Choy/58563",
-      "name": "娃娃菜 2-2.5 磅",
-      "price": "$4.39"
-    }
-  },
-  "闽星茶树菇": {
-    "ts": 1779066973.271656,
-    "data": {
-      "url": "https://www.sayweee.com/zh/product/Minxing-Fragrant-Tea-Tree-Mushrooms-130g-1-Bottle/2954086",
-      "name": "闽星 油香茶树菇 130g*1瓶 130 克",
-      "price": "$12.69"
-    }
-  },
-  "芹菜": {
-    "ts": 1779066974.0081258,
-    "data": {
-      "url": "https://www.sayweee.com/zh/product/Water-Celery/979",
-      "name": "【新鲜】水芹菜 1 把",
-      "price": "$1.99"
-    }
-  },
-  "油麦菜": {
-    "ts": 1779066974.5860996,
-    "data": {
-      "url": "https://www.sayweee.com/zh/product/A-Choy/25503",
-      "name": "油麦菜 0.95-1.05 磅",
-      "price": "$2.39"
-    }
-  },
-  "甘竹牌鲮鱼罐头": {
-    "ts": 1779066975.1819608,
-    "data": {
-      "url": "https://www.sayweee.com/zh/product/Ganzhu-brand-canned-douchi-shad-227g-/2204381",
-      "name": "甘竹牌 豆豉鲮鱼罐头 227g 227 克",
-      "price": "$6.50"
-    }
-  },
-  "西葫芦": {
-    "ts": 1779066975.8104067,
-    "data": {
-      "url": "https://www.sayweee.com/zh/product/Grey-Squash/65905",
-      "name": "墨西哥西葫芦  2-2.2 磅",
-      "price": "$3.49"
+      "url": "https://www.weee.com/zh/product/Green-Monster-Diet-Special-2-Garcinia-900mg-112ea/3005023",
+      "name": "Green Monster 藤黄果碳水淀粉阻断片 1 份",
+      "price": "$21.99"
     }
   },
   "鸡蛋": {
-    "ts": 1779066976.4575593,
+    "ts": 1786296253.809477,
     "data": {
-      "url": "https://www.sayweee.com/zh/product/Pete-and-Gerry-s-Organic-Large-Brown-Eggs/65902&amp;cmpid=13347&amp;cid=402611&amp;utm_content=Ads_cid_13347_402611_searchResult&amp;utm_source=In_App_Ads&amp;utm_medium=Ads_searchResult&amp;utm_campaign=Ads_cid_13347&amp;utm_term=_",
-      "name": "Pete and Gerry&#x27;s 有机大号棕鸡蛋 18 个",
-      "price": "$10.99"
+      "url": "https://www.weee.com/zh/product/Pete-and-Gerry-s-Organic-Large-Brown-Eggs/65914&amp;cmpid=14982&amp;cid=1801594&amp;utm_content=Ads_cid_14982_1801594_searchResult&amp;utm_source=In_App_Ads&amp;utm_medium=Ads_searchResult&amp;utm_campaign=Ads_cid_14982&amp;utm_term=_",
+      "name": "Pete and Gerry&#x27;s 有机大号棕鸡蛋 12 个",
+      "price": "$7.99"
     }
   },
-  "西红柿": {
-    "ts": 1779066977.1572757,
+  "牛奶": {
+    "ts": 1786296254.3138406,
     "data": {
-      "url": "https://www.sayweee.com/zh/product/Tomatoes-1-bag/37100",
-      "name": "新鲜西红柿 1袋 2-2.3 磅",
+      "url": "https://www.weee.com/zh/product/Organic-Valley-Whole-Milk-Half-Gallon/28707",
+      "name": "Organic Valley 全脂牛奶 63.9 液盎司",
       "price": "$6.99"
     }
   },
   "猪肉": {
-    "ts": 1779066977.759608,
+    "ts": 1786296254.9482381,
     "data": {
-      "url": "https://www.sayweee.com/zh/product/Premium-Selection-Berkshire-Ground-Pork--Frozen/76470",
+      "url": "https://www.weee.com/zh/product/Premium-Selection-Berkshire-Ground-Pork--Frozen/76470",
       "name": "严选极上黑豚猪绞肉 冷冻 1 磅",
       "price": "$6.99"
     }
   },
-  "蒜片": {
-    "ts": 1779066978.489774,
+  "青椒": {
+    "ts": 1786296255.515897,
     "data": {
-      "url": "https://www.sayweee.com/zh/product/Haldiram-s-Tandoori-Garlic-Naan-Frozen-5pc/11854",
-      "name": "Haldiram&#x27;s 印度风味烤馕 蒜味 冷冻 5片 400 克",
-      "price": "$4.99"
+      "url": "https://www.weee.com/zh/product/Green-Bell-Pepper/57298",
+      "name": "青椒 1 磅",
+      "price": "$1.99"
+    }
+  },
+  "蒜片": {
+    "ts": 1786296256.0476573,
+    "data": {
+      "url": "https://www.weee.com/zh/product/Huangfeihong-Peanuts-with-Garlic-Flakes/112137",
+      "name": "黄飞红蒜片花生 110 克",
+      "price": "$1.79"
     }
   },
   "小米椒": {
-    "ts": 1779066979.078774,
+    "ts": 1786296256.6234782,
     "data": {
-      "url": "https://www.sayweee.com/zh/product/Thai-Chilis-Xiaomi-Pepper--1-bag/3227",
+      "url": "https://www.weee.com/zh/product/Thai-Chilis-Xiaomi-Pepper--1-bag/3227",
       "name": "泰国红辣椒 小米椒 226 克",
+      "price": "$3.99"
+    }
+  },
+  "花菜": {
+    "ts": 1786296257.2268565,
+    "data": {
+      "url": "https://www.weee.com/zh/product/Cauliflower/96953",
+      "name": "花菜 1 个",
+      "price": "$1.99"
+    }
+  },
+  "土豆": {
+    "ts": 1786296257.728983,
+    "data": {
+      "url": "https://www.weee.com/zh/product/Golden-Potato/40336",
+      "name": "黄金土豆 2.85-3.15 磅",
+      "price": "$3.99"
+    }
+  },
+  "洋葱": {
+    "ts": 1786296258.2417085,
+    "data": {
+      "url": "https://www.weee.com/zh/product/Red-Onions/11633",
+      "name": "红洋葱 2 磅",
+      "price": "$1.99"
+    }
+  },
+  "鸡": {
+    "ts": 1786296258.8144214,
+    "data": {
+      "url": "https://www.weee.com/zh/product/The-Original-B-B-Stewing-Hen--Frozen/460",
+      "name": "炖汤小老母鸡 冷冻 1.5-2.5 磅",
+      "price": "$4.49"
+    }
+  },
+  "美人辣": {
+    "ts": 1786296259.3345244,
+    "data": {
+      "url": "https://www.weee.com/zh/product/Yumei-Instant-Spicy-Hotpot/10995",
+      "name": "与美 懒人火锅 麻辣味 425 克",
+      "price": "$9.99"
+    }
+  },
+  "泡椒": {
+    "ts": 1786296260.027455,
+    "data": {
+      "url": "https://www.weee.com/zh/product/Hopen-Preserved-Chili/99935",
+      "name": "宏斌 小米辣泡椒 500 克",
+      "price": "$3.29"
+    }
+  },
+  "干木耳": {
+    "ts": 1786296260.5371842,
+    "data": {
+      "url": "https://www.weee.com/zh/product/Junyan-Black-Fungus-Thick-No-Root-Multi-Use/2844142",
+      "name": "菌妍 精选东北黑木耳 干货肉厚凉拌食材炒菜农家木耳 50 克",
+      "price": "$4.99"
+    }
+  },
+  "芥末": {
+    "ts": 1786296261.0567973,
+    "data": {
+      "url": "https://www.weee.com/zh/product/S-B-Wasabi-Tube/1283",
+      "name": "S&amp;B 芥末 管状 1.52 盎司",
+      "price": "$2.79"
+    }
+  },
+  "纯瘦肉": {
+    "ts": 1786296261.5563996,
+    "data": null
+  },
+  "莴笋叶": {
+    "ts": 1786296262.132799,
+    "data": null
+  },
+  "荷兰豆": {
+    "ts": 1786302580.2260702,
+    "data": {
+      "url": "https://www.weee.com/zh/product/Snow-Peas/68300",
+      "name": "荷兰豆 0.95-1.05 磅",
       "price": "$5.99"
     }
   },
-  "莴笋叶": {
-    "ts": 1779066979.6878066,
+  "腊肠": {
+    "ts": 1786302581.4228325,
     "data": null
   },
-  "菠菜": {
-    "ts": 1779066982.7903712,
+  "玉米粒": {
+    "ts": 1786302581.9662583,
     "data": {
-      "url": "https://www.sayweee.com/zh/product/Spinach/93978",
-      "name": "小菠菜 1 把",
-      "price": "$1.39"
+      "url": "https://www.weee.com/zh/product/Chayan-Yuese-Sea-Salt-Flavor-Corn-Kernels-50g-x-4/2207849",
+      "name": "茶颜悦色海盐味玉米粒50g*4袋 200 克",
+      "price": "$8.39"
     }
   },
-  "牛奶": {
-    "ts": 1779066983.7800128,
+  "椒盐": {
+    "ts": 1786302582.5354,
     "data": {
-      "url": "https://www.sayweee.com/zh/product/Organic-Valley-Whole-Milk-Half-Gallon/28707",
-      "name": "Organic Valley 全脂牛奶 63.9 液盎司",
-      "price": "$6.99"
+      "url": "https://www.weee.com/zh/product/Hein-Szechuan-Pepper-and-Salt-Powder/14906",
+      "name": "禾茵 椒盐粉 48 克",
+      "price": "$3.49"
     }
+  },
+  "芝麻粒": {
+    "ts": 1786302583.047875,
+    "data": null
+  },
+  "带皮五花肉": {
+    "ts": 1786302583.7155414,
+    "data": null
+  },
+  "干小米椒🌶": {
+    "ts": 1786302584.3403497,
+    "data": null
+  },
+  "四季豆": {
+    "ts": 1786302585.0903783,
+    "data": {
+      "url": "https://www.weee.com/zh/product/Green-Beans/41097",
+      "name": "四季豆 1.95-2.05 磅",
+      "price": "$3.99"
+    }
+  },
+  "橄榄菜": {
+    "ts": 1786302585.625922,
+    "data": {
+      "url": "https://www.weee.com/zh/product/Hong-Kong--LaoYin--Olive-Vegetables/14390",
+      "name": "蓬盛 (老银) 香港橄榄菜 380-450 克",
+      "price": "$4.79"
+    }
+  },
+  "粉丝": {
+    "ts": 1786302586.2072911,
+    "data": {
+      "url": "https://www.weee.com/zh/product/Chaimi-Green-Bean-Vermicelli-Noodles/92219",
+      "name": "柴米 龙口粉丝 180 克",
+      "price": "$1.79"
+    }
+  },
+  "胡萝卜": {
+    "ts": 1786302586.7694535,
+    "data": {
+      "url": "https://www.weee.com/zh/product/Carrots/40504",
+      "name": "胡萝卜 2 磅",
+      "price": "$2.99"
+    }
+  },
+  "半只鸡": {
+    "ts": 1786302587.571284,
+    "data": null
+  },
+  "花生": {
+    "ts": 1786302588.0866828,
+    "data": {
+      "url": "https://www.weee.com/zh/product/Shuang-Li-Dried-Skin-Peanuts/65145",
+      "name": "双鲤牌 特级有衣花生  12 盎司",
+      "price": "$1.79"
+    }
+  },
+  "葱姜蒜": {
+    "ts": 1786302588.6535149,
+    "data": {
+      "url": "https://www.weee.com/zh/product/Hein-Scallions-Ginger-Garlic-Powder/14897",
+      "name": "禾茵 葱姜蒜粉 32 克",
+      "price": "$3.79"
+    }
+  },
+  "内脂豆腐": {
+    "ts": 1786302783.3765132,
+    "data": {
+      "url": "https://www.weee.com/zh/product/Shangchuan-Tofu-King-Gluconate-Lactate-Fat-to-Make-Tofu-Household-Coagulant-Homemade-Douhua-Tofu-Lactone-Powder-with-a-Full-Set-of-Tools-3g-10-Bags/2217062",
+      "name": "尚川豆腐王葡萄糖酸内脂做豆腐家用凝固剂自制豆花豆腐内酯粉配全套工具3g*10袋 30 克",
+      "price": "$7.98"
+    }
+  },
+  "咸鸭蛋": {
+    "ts": 1786302784.3043375,
+    "data": {
+      "url": "https://www.weee.com/zh/product/Xu-Ri-Cooked-Salted-Duck-Egg-with-Rich-Oily-Yolk-Itlog-Na-Pula/108301",
+      "name": "旭日 松沙流油 熟咸鸭蛋 6枚 (鸭蛋界爱马仕) 360 克",
+      "price": "$3.69"
+    }
+  },
+  "香辣酱": {
+    "ts": 1786302784.929002,
+    "data": null
+  },
+  "蛏子": {
+    "ts": 1786302785.491946,
+    "data": null
+  },
+  "黔式腊肠": {
+    "ts": 1786302786.12979,
+    "data": null
+  },
+  "娃娃菜": {
+    "ts": 1786302787.313808,
+    "data": {
+      "url": "https://www.weee.com/zh/product/Sweet-Bok-Choy/58563",
+      "name": "娃娃菜 2-2.5 磅",
+      "price": "$4.99"
+    }
+  },
+  "油麦菜": {
+    "ts": 1786302788.401691,
+    "data": {
+      "url": "https://www.weee.com/zh/product/A-Choy/25503",
+      "name": "油麦菜 0.95-1.05 磅",
+      "price": "$2.99"
+    }
+  },
+  "甘竹牌鲮鱼罐头": {
+    "ts": 1786302788.9877303,
+    "data": {
+      "url": "https://www.weee.com/zh/product/Ganzhu-brand-canned-douchi-shad-227g-/2204381",
+      "name": "甘竹牌 豆豉鲮鱼罐头 227g 227 克",
+      "price": "$6.50"
+    }
+  },
+  "蒜蓉": {
+    "ts": 1786302789.5302896,
+    "data": {
+      "url": "https://www.weee.com/zh/product/Lee-Kum-Kee-Minced-Garlic/95474",
+      "name": "李锦记 蒜蓉 11.5 盎司",
+      "price": "$5.99"
+    }
+  },
+  "大鸡腿": {
+    "ts": 1786302790.0511825,
+    "data": {
+      "url": "https://www.weee.com/zh/product/Dafuku-Teriyaki-Sauce-0-Fat-Chicken-Cutlet-Chicken/2238418",
+      "name": "大多福 照烧酱汁0脂肪鸡排鸡腿猪扒叉烧烤肉烧烤酱料 280 克",
+      "price": "$19.80"
+    }
+  },
+  "干香菇": {
+    "ts": 1786302790.646654,
+    "data": null
   }
 }

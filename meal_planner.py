@@ -30,7 +30,7 @@ from email.mime.text import MIMEText
 REPO_ROOT = os.path.dirname(os.path.abspath(__file__))
 DISHES_DIR = os.path.join(REPO_ROOT, "dishes")
 
-EMAIL_TO = ["maoziming0616@gmail.com", "yanziq96@gmail.com"]
+EMAIL_TO = ["maoziming0616@gmail.com"]
 EMAIL_FROM = "maoziming0616@gmail.com"
 
 # "Simple" = up to 3 stars (1–5 scale used by the repo).
@@ -252,8 +252,9 @@ def _parse_steps(text):
 def _find_dish_image(md_path, dish_name):
     """Return an absolute path to a representative image, or None."""
     d = os.path.dirname(md_path)
-    if d == os.path.join(DISHES_DIR, "meat_dish") or d == os.path.join(DISHES_DIR, "vegetable_dish"):
-        # Standalone .md file with no folder — no associated images.
+    if os.path.dirname(d) == DISHES_DIR:
+        # Standalone .md sitting straight in a category folder — it has no
+        # folder of its own, so any images alongside belong to other dishes.
         return None
     try:
         files = os.listdir(d)
@@ -276,8 +277,13 @@ def _find_dish_image(md_path, dish_name):
     return os.path.join(d, sorted(images)[0])
 
 
-MAX_INGREDIENTS = 8  # Anything with more is hard to call "simple"
-MAX_STEPS = 10  # Even ★★★ dishes are tedious past this many steps
+# Counted over *shoppable* ingredients only (see _shoppable_ingredients) —
+# counting seasonings too would reject 凉拌鸡丝 (鸡胸肉 + 7 调料) as "complex".
+MAX_INGREDIENTS = 8
+# Step counts come from the parser, which splits recipes finely ("姜切片，备用"
+# is its own step), so a genuinely simple dish like 凉拌鸡丝 lands at 14. Cap
+# generously — 难度 and the shoppable-ingredient count already gate complexity.
+MAX_STEPS = 14
 EXCLUSION_FILE = os.path.join(REPO_ROOT, "不吃.md")
 ON_HAND_FILE = os.path.join(REPO_ROOT, "已经有的食材.md")
 
@@ -308,27 +314,36 @@ def _load_on_hand():
     return _load_simple_list(ON_HAND_FILE)
 
 
-def load_dishes(subdir):
-    base = os.path.join(DISHES_DIR, subdir)
+# Which recipe folders feed each dinner slot. 水产 is 荤菜 as far as dinner is
+# concerned, and skipping it was throwing away every fish and shrimp dish in
+# the repo. The remaining folders are other meal roles (主食/汤羹/早餐/甜点/
+# 饮品/调料/半成品), so they don't belong in a 一荤一素 dinner.
+MEAT_DIRS = ("meat_dish", "aquatic")
+VEG_DIRS = ("vegetable_dish",)
+
+
+def load_dishes(subdirs):
     excluded = _load_exclusions()
     out = []
-    for entry in sorted(os.listdir(base)):
-        md = find_dish_md(os.path.join(base, entry))
-        if not md:
-            continue
-        d = parse_dish(md)
-        if d["name"] in excluded:
-            continue
-        if not (1 <= d["difficulty"] <= MAX_DIFFICULTY):
-            continue
-        if len(d["ingredients"]) > MAX_INGREDIENTS:
-            continue
-        if len(d["steps"]) > MAX_STEPS:
-            continue
-        if not d["image"]:
-            # Skip image-less dishes — every email should have a photo.
-            continue
-        out.append(d)
+    for subdir in subdirs:
+        base = os.path.join(DISHES_DIR, subdir)
+        for entry in sorted(os.listdir(base)):
+            md = find_dish_md(os.path.join(base, entry))
+            if not md:
+                continue
+            d = parse_dish(md)
+            if d["name"] in excluded:
+                continue
+            if not (1 <= d["difficulty"] <= MAX_DIFFICULTY):
+                continue
+            if len(_shoppable_ingredients(d)) > MAX_INGREDIENTS:
+                continue
+            if len(d["steps"]) > MAX_STEPS:
+                continue
+            if not d["image"]:
+                # Skip image-less dishes — every email should have a photo.
+                continue
+            out.append(d)
     return out
 
 
@@ -343,49 +358,123 @@ def _shoppable_ingredients(dish):
     return {ing for ing in dish["ingredients"] if ing not in skip}
 
 
-def _greedy_pick_for_overlap(pool, n, anchor_ings, rng):
-    """Pick n dishes from pool maximizing cumulative ingredient overlap.
+OVERLAP_WEIGHT = 2  # how strongly shared ingredients bias the draw
 
-    Each pick scores by how many shoppable ingredients it shares with the
-    running set (initialized from anchor_ings). Ties broken by a stable
-    pre-shuffle so the choice is deterministic per week but varies across
-    weeks. After picking, the dish's ingredients are folded into the running
-    set so subsequent picks pile onto the same ingredients.
 
-    If the pool is smaller than n (e.g. exclusions trimmed it below the
-    week-length), repeats are allowed — the picker refills from the full pool
-    and continues, so the dish chosen for the repeat is the one with the most
-    overlap (typically the natural "filler").
+def _pick_for_overlap(pool, n, anchor_ings, rng):
+    """Pick n distinct dishes from pool, favouring cumulative ingredient overlap.
+
+    Each candidate scores by how many shoppable ingredients it shares with the
+    running set (initialized from anchor_ings). Taking the argmax every time
+    froze the menu: the handful of dishes built on hub ingredients (土豆 / 鸡蛋
+    / 青椒) won every draw, so the same dishes shipped week after week. Instead
+    we sample with weight `1 + OVERLAP_WEIGHT * overlap`, so overlap still
+    steers the pick but no dish is ever unreachable. Draws come from the
+    week-seeded rng, so a given week stays reproducible.
+
+    If the pool is smaller than n (exclusions/filters trimmed it below the
+    week-length), repeats are unavoidable; the picker refills from the full
+    pool but drops whatever it just served and resets the running set, so the
+    repeat isn't always the same "filler" dish.
     """
     if not pool:
         return []
-    full_pool = list(pool)
-    rng.shuffle(full_pool)
+    full_pool = sorted(pool, key=lambda d: d["name"])  # stable draw order
     candidates = list(full_pool)
     used = set(anchor_ings)
     picked = []
     while len(picked) < n:
         if not candidates:
-            candidates = list(full_pool)  # allow repeats — pool < n
-        # max(...) preserves the shuffled order on ties — picks the first
-        # candidate with the highest overlap score.
-        best = max(candidates, key=lambda d: len(_shoppable_ingredients(d) & used))
+            last = picked[-1] if picked else None
+            candidates = [d for d in full_pool if d is not last] or list(full_pool)
+            used = set(anchor_ings)
+        weights = [
+            1 + OVERLAP_WEIGHT * len(_shoppable_ingredients(d) & used)
+            for d in candidates
+        ]
+        best = rng.choices(candidates, weights=weights)[0]
         picked.append(best)
         candidates.remove(best)
         used |= _shoppable_ingredients(best)
     return picked
 
 
+# Rotation cycles are counted from this Monday. Only the origin matters, not
+# the date itself — moving it reshuffles the whole forward schedule.
+ROTATION_EPOCH = date(2024, 1, 1)
+
+
+def _rotation_chunk(pool, monday, per_week, salt):
+    """Restrict a week to its slice of a multi-week rotation.
+
+    Drawing each week independently from the whole pool isn't enough variety:
+    with ~3 weeks' worth of dishes, chance alone repeats half the menu every
+    week. So the pool is dealt into `cycles = len(pool) // per_week` disjoint
+    chunks and each week eats from exactly one of them — consecutive weeks
+    then share nothing, and a dish can't come back for `cycles` weeks.
+
+    The deal is reshuffled once per cycle (seeded by cycle index, not by week),
+    so the rotation itself changes over time instead of becoming a fixed
+    3-week loop. Everything stays a pure function of `monday`, which keeps the
+    Sunday preview and the weekday reminders in agreement.
+    """
+    cycles = len(pool) // per_week
+    if cycles < 2:
+        return list(pool)  # pool too thin to rotate — use all of it
+    cycle, slot = divmod((monday - ROTATION_EPOCH).days // 7, cycles)
+    return _deal_chunks(pool, cycle, cycles, per_week, salt)[slot]
+
+
+def _raw_deal(pool, cycle, cycles, salt):
+    deck = sorted(pool, key=lambda d: d["name"])
+    random.Random(cycle * 1_000_003 + salt).shuffle(deck)
+    # Stride-slice so the chunks stay within one dish of each other in size.
+    return [deck[i::cycles] for i in range(cycles)]
+
+
+def _deal_chunks(pool, cycle, cycles, per_week, salt):
+    """Deal `pool` into `cycles` disjoint chunks, one per week of the cycle.
+
+    Within a cycle the chunks are disjoint, so no dish can come back for
+    `cycles` weeks. A fresh shuffle each cycle would break that at the seam —
+    the last week of one cycle and the first of the next would be independent
+    draws — so the opening chunk of each cycle is dealt from dishes the
+    previous cycle's final week didn't use.
+
+    That makes a cycle depend on its predecessor, so the chain is walked
+    forward from ROTATION_EPOCH rather than recursed backwards without a base
+    case. It's a few dozen shuffles of a ~25-item list — cheap, and it keeps
+    the whole schedule a pure function of the date.
+    """
+    if cycle <= 0:
+        return _raw_deal(pool, cycle, cycles, salt)
+    chunks = _raw_deal(pool, 0, cycles, salt)
+    for c in range(1, cycle + 1):
+        prev_last = {d["name"] for d in chunks[-1]}
+        deck = sorted(pool, key=lambda d: d["name"])
+        random.Random(c * 1_000_003 + salt).shuffle(deck)
+        fresh = [d for d in deck if d["name"] not in prev_last]
+        if len(fresh) < per_week:
+            # Pool barely larger than a week — can't fully avoid the seam.
+            chunks = _raw_deal(pool, c, cycles, salt)
+            continue
+        opening, spare = fresh[:per_week], fresh[per_week:]
+        rest = spare + [d for d in deck if d["name"] in prev_last]
+        chunks = [opening] + [rest[i :: cycles - 1] for i in range(cycles - 1)]
+    return chunks
+
+
 def pick_week_menu(monday):
     """Return [(date, meat, veg), ...] for the 7-day ISO week starting on `monday`.
 
     Seeded by (iso_year, iso_week) of that Monday so each week's plan is stable.
-    Dishes are picked greedily to maximize shared ingredients across the week,
-    shrinking the consolidated grocery list at the cost of some menu variety.
+    The week draws from its slice of a multi-week rotation (_rotation_chunk),
+    and within that slice dishes are biased toward shared ingredients so the
+    consolidated grocery list stays small.
     """
     assert monday.isoweekday() == 1, f"expected Monday, got {monday} (weekday {monday.isoweekday()})"
-    meats = load_dishes("meat_dish")
-    vegs = load_dishes("vegetable_dish")
+    meats = load_dishes(MEAT_DIRS)
+    vegs = load_dishes(VEG_DIRS)
     if not meats or not vegs:
         raise RuntimeError(
             f"Empty dish pool (meats={len(meats)}, vegs={len(vegs)}) — "
@@ -396,9 +485,13 @@ def pick_week_menu(monday):
 
     # Meats first — they tend to have richer/heavier ingredients, so use them
     # as the anchor set. Then pick vegs that piggyback on those ingredients.
-    week_meats = _greedy_pick_for_overlap(meats, 7, anchor_ings=set(), rng=rng)
+    week_meats = _pick_for_overlap(
+        _rotation_chunk(meats, monday, 7, salt=1), 7, anchor_ings=set(), rng=rng
+    )
     meat_ings = set().union(*(_shoppable_ingredients(m) for m in week_meats))
-    week_vegs = _greedy_pick_for_overlap(vegs, 7, anchor_ings=meat_ings, rng=rng)
+    week_vegs = _pick_for_overlap(
+        _rotation_chunk(vegs, monday, 7, salt=2), 7, anchor_ings=meat_ings, rng=rng
+    )
 
     return [(monday + timedelta(days=i), week_meats[i], week_vegs[i]) for i in range(7)]
 
@@ -586,7 +679,8 @@ def _weee_search_one(query, anchor_query=None):
     cards = html.split('data-testid="wid-product-card-container"')[1:]
     for raw_card in cards[:8]:
         card = raw_card[:4000]
-        href_m = re.search(r'href="(https://www\.sayweee\.com/zh/product/[^"]+)"', card)
+        # Product links moved from sayweee.com to weee.com — accept both.
+        href_m = re.search(r'href="(https://www\.(?:say)?weee\.com/zh/product/[^"]+)"', card)
         if not href_m:
             continue
         label_m = re.search(r'aria-label="weee\s+([^"]+?)\s+\d+"', card)
